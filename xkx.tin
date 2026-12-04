@@ -16,6 +16,9 @@ beautify.On
 #alias s_tuna {#read tuna.tin}
 #alias e_tuna {#class {tuna} {kill}}
 
+#alias s_laobai {#read laobai.tin;ask bai about 帮助}
+#alias e_laobai {#class {laobai} {kill}}
+
 #alias yz_hq {enter shudong;say 天堂有路你不走;d;2;ne;ne;u;enter;e}
 #alias hq_yz {w;out;enter dong;sw;sw;sw;u;out}
 #alias s_xue {#var sk_name %1;#var teacher %2;#read xue.tin}
@@ -47,7 +50,7 @@ beautify.On
 #alias gc {get silver from corpse;get gold from corpse;get xin from corpse}
 #alias gx {give xin to pu}
 #alias sjz {ask pu about job}
-#alias hz {hit jiazei;zhaoshe}
+#alias hz {yun powerup;hit jiazei;zhaoshe}
 #alias {zs} {zhaoshe}
 #alias {wearall} {wear zhanxue;wear zhanpao;wear zhanyi;wear zhankui;wear zhanjia}
 

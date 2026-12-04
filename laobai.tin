@@ -1,0 +1,6 @@
+#class {laobai} {open}
+#action {^你抱起了一块青砖。$} {#delay 7 {s;#delay 7 {w;#delay 7 {n;#delay 7 {n;#delay 7 {n;#delay 7 {dui}}}}}}}
+#action {^你把砖头重重地堆在这里，舒坦地活动了一下肩膀。$} {#delay 1 {s;s;s;e;n;ask bai about 帮助}}
+#action {^老白说道：「既然你愿意，那就帮我把这些砖块搬到北门外，堆(dui)起来吧。」$} {#delay 1 {ban brick}}
+#class {laobai} {close}
+
