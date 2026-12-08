@@ -51,6 +51,7 @@ beautify.On
 #alias gx {give xin to pu}
 #alias sjz {ask pu about job}
 #alias hz {yun powerup;hit jiazei;zhaoshe}
+#alias kz {attack jiazei;zhaoshe}
 #alias {zs} {zhaoshe}
 #alias {wearall} {wear zhanxue;wear zhanpao;wear zhanyi;wear zhankui;wear zhanjia}
 
