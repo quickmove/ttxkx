@@ -1,0 +1,30 @@
+#class {shaolin} {open}
+#alias {e_sl} {#class {shaolin} {kill}}
+#alias {s_ca} {carry tong;e;s;s;e;#delay 1 {s;s;sd;s;#delay 1 {open gate;s;s;sd;sd;sd;#delay 1 {wd;w;sd;sd;eu;#delay 1 {fill tong;#delay 5 {wd; #delay 5 {nu; #delay 5 {nu; #delay 5 {e; #delay 5 {eu; #delay 5 {nu; #delay 5 {nu; #delay 5 {nu; #delay 5 {n; #delay 5 {knock gate; #delay 1 {n; #delay 5 {n; #delay 5 {nu; #delay 5 {n; #delay 5 {n; #delay 5 {w; #delay 5 {n; #delay 5 {n; #delay 5 {w; fill gang}}}}}}}}}}}}}}}}}}}}}}}}
+
+#action {^你从柴堆上拿走了一根%*的%*。$} {
+  #var wood_pre %1;
+  #var wood_pro %2;
+
+  #if {"$wood_pre"=="粗糙"} {#var wood_id_pre rough};
+  #if {"$wood_pre"=="大段"} {#var wood_id_pre large};
+  #if {"$wood_pre"=="光滑"} {#var wood_id_pre smooth};
+  #if {"$wood_pre"=="弯曲"} {#var wood_id_pre bending};
+  #if {"$wood_pre"=="小段"} {#var wood_id_pre small};
+  #if {"$wood_pre"=="直"} {#var wood_id_pre straight};
+  
+  #if {"$wood_pro"=="树杈"} {#var wood_id_pro crotch};
+  #if {"$wood_pro"=="树干"} {#var wood_id_pro trunk};
+  #if {"$wood_pro"=="树根"} {#var wood_id_pro root};
+  #if {"$wood_pro"=="树枝"} {#var wood_id_pro branch};
+  
+  #delay 2 {put $wood_id_pre $wood_id_pro}
+}
+
+#action {^木墩上什么东西都没有，你怎么劈柴？$} {take 木柴}
+
+#alias scjob {ask chanshi about quest}
+#alias ecjob {ask chanshi about success}
+#alias ccjob {ask chanshi about cancel}
+
+#class {shaolin} {close}
