@@ -28,4 +28,7 @@
 #alias ecjob {ask chanshi about success}
 #alias ccjob {ask chanshi about cancel}
 
+#alias s_bell {n;e;enter;#6 u;#read shaolin_bell.tin}
+#alias s_drum {n;w;enter;#6 u;#read shaolin_drum.tin}
+
 #class {shaolin} {close}
