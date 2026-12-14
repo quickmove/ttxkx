@@ -1,6 +1,6 @@
 #class {shaolin} {open}
 #alias {e_sl} {#class {shaolin} {kill}}
-#alias {s_ca} {carry tong;e;s;s;e;#delay 1 {s;s;sd;s;#delay 1 {open gate;s;s;sd;sd;sd;#delay 1 {wd;w;sd;sd;eu;#delay 1 {fill tong;#delay 5 {wd; #delay 5 {nu; #delay 5 {nu; #delay 5 {e; #delay 5 {eu; #delay 5 {nu; #delay 5 {nu; #delay 5 {nu; #delay 5 {n; #delay 5 {knock gate; #delay 1 {n; #delay 5 {n; #delay 5 {nu; #delay 5 {n; #delay 5 {n; #delay 5 {w; #delay 5 {n; #delay 5 {n; #delay 5 {w; fill gang}}}}}}}}}}}}}}}}}}}}}}}}
+#alias {s_ca} {carry tong;e;s;s;e;#delay 1 {s;s;sd;s;#delay 1 {open gate;s;s;sd;sd;sd;#delay 1 {wd;w;sd;sd;eu;#delay 5 {fill tong;#delay 5 {wd; #delay 5 {nu; #delay 5 {nu; #delay 5 {e; #delay 5 {eu; #delay 5 {nu; #delay 5 {nu; #delay 5 {nu; #delay 5 {n; #delay 5 {knock gate; #delay 1 {n; #delay 5 {n; #delay 5 {nu; #delay 5 {n; #delay 5 {n; #delay 5 {w; #delay 5 {n; #delay 5 {n; #delay 5 {w; fill gang}}}}}}}}}}}}}}}}}}}}}}}}
 
 #action {^你从柴堆上拿走了一根%*的%*。$} {
   #var wood_pre %1;
@@ -22,6 +22,7 @@
 }
 
 #action {^木墩上什么东西都没有，你怎么劈柴？$} {take 木柴}
+#action {^道果禅师说道：「劈柴任务需要清纶给厨房劈些木柴。」$} {n;n;w;n;n;w;#delay 2 {ask seng about 劈柴;#delay 2 {ask seng about 柴刀;wield dao}}}
 
 #alias scjob {ask chanshi about quest}
 #alias ecjob {ask chanshi about success}
