@@ -23,6 +23,8 @@
 
 #action {^木墩上什么东西都没有，你怎么劈柴？$} {take 木柴}
 #action {^道果禅师说道：「劈柴任务需要清纶给厨房劈些木柴。」$} {n;n;w;n;n;w;#delay 2 {ask seng about 劈柴;#delay 2 {ask seng about 柴刀;wield dao}}}
+#action {^你将水桶里的水倒进了水缸，然后把木桶放回了原处，看了看水缸似乎再挑%*趟水就可以把水缸装满了。$} {#delay 1 {s_ca}}
+#action {^手里拎着两个空木桶，快点去山下装水上山！$} {#delay 1 {s_ca}}
 
 #alias scjob {ask chanshi about quest}
 #alias ecjob {ask chanshi about success}
