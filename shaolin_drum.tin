@@ -1,7 +1,7 @@
 #class {drum} {open}
 #action {~\e[5m\e[47;1m\e[1;31m%*} {hit drum}
 #action {^你已经完成道果禅师交待的任务了，可以回去领赏了。$} {xuqi end}
-#action {^你现在没有处于蓄气状态，蓄气结束了！$} {#delay 1 {#6 d;out;w;s;#class drum kill}}
+#action {^你现在没有处于蓄气状态，蓄气结束了！$} {#delay 1 {#6 d;out;e;s;#class drum kill}}
 #class {drum} {close}
 
 xuqi start
