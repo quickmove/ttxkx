@@ -1,6 +1,16 @@
 #class {shaolin} {open}
+#var id_name 道纶
 #alias {e_sl} {#class {shaolin} {kill}}
-#alias {s_ca} {carry tong;e;s;s;e;#delay 1 {s;s;sd;s;#delay 1 {open gate;s;s;sd;sd;sd;#delay 1 {wd;w;sd;sd;eu;#delay 5 {fill tong;#delay 5 {wd; #delay 5 {nu; #delay 5 {nu; #delay 5 {e; #delay 5 {eu; #delay 5 {nu; #delay 5 {nu; #delay 5 {nu; #delay 5 {n; #delay 5 {knock gate; #delay 1 {n; #delay 5 {n; #delay 5 {nu; #delay 5 {n; #delay 5 {n; #delay 5 {w; #delay 5 {n; #delay 5 {n; #delay 5 {w; fill gang}}}}}}}}}}}}}}}}}}}}}}}}
+#alias {s_ca} {carry tong;e;s;s;e;#delay 1 {s;s;sd;s;#delay 1 {open gate;s;s;sd;sd;sd;#delay 1 {wd;w;sd;sd;eu;#delay 5 {fill tong;#delay 5 {wd; #delay 5 {nu; #delay 5 {nu; #delay 3 {e; #delay 5 {eu; #delay 5 {nu; #delay 5 {nu; #delay 5 {nu; #delay 3 {n; #delay 3 {knock gate; #delay 1 {n; #delay 3 {n; #delay 6 {nu; #delay 3 {n; #delay 3 {n; #delay 3 {w; #delay 3 {n; #delay 3 {n; #delay 3 {w; fill gang}}}}}}}}}}}}}}}}}}}}}}}}
+
+#action {^道果禅师说道：「厨房里现在缺水，请{$id_name}拿着木桶从山下挑点水上来吧！$} {n;n;w;n;n;w;#delay 1 {s_ca}}
+#action {^你已经把整个水缸都装满了，然后把木桶放回了原处，可以向道果禅师汇报结果了！$} {e;s;s;e;s;s;ecjob}
+#action {^道果禅师说道：「劈柴任务需要{$id_name}给厨房劈些木柴。」$} {n;n;w;n;n;w;#delay 3 {ask seng about 劈柴;#delay 2 {ask seng about 柴刀;#delay 1 {wield dao}}}}
+#action {^中年僧人收走了你的柴刀。$} {e;s;s;e;s;s;ecjob}
+
+#alias {lshu} {l bao}
+#alias {gshu} {get shu %1 from bao}
+#alias {pshu} {put shu in bao}
 
 #action {^你从柴堆上拿走了一根%*的%*。$} {
   #var wood_pre %1;
@@ -26,7 +36,7 @@
 #action {^你将水桶里的水倒进了水缸，然后把木桶放回了原处，看了看水缸似乎再挑%*趟水就可以把水缸装满了。$} {#delay 1 {s_ca}}
 #action {^手里拎着两个空木桶，快点去山下装水上山！$} {#delay 1 {s_ca}}
 
-#alias scjob {ask chanshi about quest}
+#alias scjob {ask chanshi about quest;#system {fullme -t 120}}
 #alias ecjob {ask chanshi about success}
 #alias ccjob {ask chanshi about cancel}
 
