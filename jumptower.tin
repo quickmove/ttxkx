@@ -1,0 +1,9 @@
+#class {jumptower} {open}
+#action {^你已稳稳地站在地上。$} {
+    #delay 10 {
+        #math {qi_val} {$my[qi]};
+        #math {max_qi_val} {$my[max_qi]};
+        #if {$qi_val>=$max_qi_val} {enter;#6 u;out} {#show 你已稳稳地站在地上。}
+    }
+}
+#class {jumptower} {close}

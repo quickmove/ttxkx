@@ -1,0 +1,11 @@
+#class {ketou} {open}
+#action {^你减缓真气运行，让自身恢复正常。$} {yun jing}
+#action {^你虔诚地跪下来，在如来佛祖面前磕头。$} {
+    #delay 1 {
+        #math {jing_val} {$my[jing]};
+        #if {$jing_val>300} {ketou} {#delay 5 {yun jing;ketou}}
+    }
+}
+#class {ketou} {close}
+yun jing;
+ketou
