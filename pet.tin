@@ -1,0 +1,7 @@
+#class {pet} {open}
+#ACTION {^柴犬累坏了，现在一动都不想动。$} {#untick {pp};tuna 100;#delay 30 {#tick {pp} {pet play with dog} 2.5}}
+#ACTION {^你太累了，现在没有力气再和柴犬嬉闹了。$} {sleep}
+#alias {epet} {#untick {pp}}
+#class {pet} {close}
+
+#tick {pp} {pet play with dog} 2.5
