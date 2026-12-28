@@ -4,6 +4,8 @@
 #ACTION {^你把水浇向菜地，还有些地需要更多水浇灌。$} {#delay 3 {jiao}}
 #ACTION {^你摘下了几把烂掉的菜叶，扔进大筐里。$} {#delay 3 zhao}
 #action {^筐里已经满了，装不下更多了。$} {#delay 3 {e;s;e;wei}}
+#action {^这些猪好像还没吃饱。$} {#delay 3 {wei}}
+#action {^你的筐里已经空了。$} {#delay 1 {w;n;w;zhao}}
 #alias sgjob {ask gu about job} 
 #class {wudu} {close}
 
