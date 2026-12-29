@@ -7,14 +7,15 @@
 #action {^这些猪好像还没吃饱。$} {#delay 3 {wei}}
 #action {^你完成了杂役任务『喂猪』。$} {#delay 5 {w;sgjob}}
 #action {^你的筐里已经空了。$} {#delay 1 {w;n;w;zhao}}
-#action {^谷时坚说道：「你去井里提(ti)水，把田地浇(jiao)一下。」$} {n;ti;#delay 8 {e;jiao}}
-#action {^谷时坚说道：「你去井里提(ti)水，把菜地浇(jiao)一下。」$} {n;ti;#delay 8 {w;jiao}}
+#action {^谷时坚说道：「你去井里提(ti)水，把田地浇(jiao)一下。」$} {#var curr_job 田;n;ti;#delay 8 {e;jiao}}
+#action {^谷时坚说道：「你去井里提(ti)水，把菜地浇(jiao)一下。」$} {#var curr_job 菜;n;ti;#delay 8 {w;jiao}}
 #action {^你把水浇向田垄，你完成了杂役任务『浇田』。$} {#delay 5 {w;s;sgjob}}
 #action {^你把水浇向菜地，你完成了杂役任务『浇菜地』。$} {#delay 5 {e;s;sgjob}}
 #action {^谷时坚说道：「你去菜地找点(zhao)烂菜叶，然后到猪圈喂(wei)猪。」$} {n;w;zhao}
 #action {^谷时坚说道：「茅房里可以找到(zhao)净桶，去睡房舀(yao)出来送回(dao)茅房。」$} {se;#delay 1 {yao}}
 #action {^你打开便桶，将其中的黄白之物舀进净桶。便桶已经被你清空了。$} {#delay 3 {nw;w;dao}}
 #action {^你完成了杂役任务『清便桶』。$} {#delay 3 {e;sgjob}}
+#action {^水桶里的水已经浇完了。$} {#if {{$curr_job}=="田"} {w;ti;#delay 8 {e;jiao}} {e;ti;#delay 8 {w;jiao}}}
 #alias sgjob {ask gu about job} 
 #class {wudu} {close}
 
