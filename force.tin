@@ -1,8 +1,13 @@
-#CLASS {xue_force} {open}
-#ACTION {^其中一次对答你颇有所感，你听了裘万家的指导，似乎有些心得。$} {#delay 1 {xue qiu for force 1}}
-#ACTION {^你今天太累了，结果什么也没有学到。$} {#delay 1 {sleep}}
-#ACTION {^你一觉醒来，精神抖擞地活动了几下手脚。$} {xue qiu for force 1}
-#ACTION {^你刚刚睡过一觉, 多睡对身体有害无益} {#delay 5 {sleep}}
-#CLASS {xue_force} {close}
+#CLASS {full_force} {open}
+#ACTION {^你一觉醒来，精神抖擞地活动了几下手脚。$} {dazuo 40}
+#action {^你运功完毕，深深吸了口气，站了起来。$} {
+    #math {neili_val} {$my[neili]};
+    #math {max_neili_val} {$my[max_neili]};
+    #math {delta_neili} {$max_neili_val * 2 - 50};
+    #if {$neili_val >= $delta_neili} {#show {内力充满了};#class full_force kill} {dazuo 20};
+}
+#alias eff {#class full_force kill}
+#CLASS {full_force} {close}
 
-xue qiu for force 1
+dazuo 20
+

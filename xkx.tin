@@ -55,5 +55,6 @@ beautify.On
 #alias ppp {yun powerup}
 #alias {zs} {zhaoshe}
 #alias {wearall} {wear zhanxue;wear zhanpao;wear zhanyi;wear zhankui;wear zhanjia}
+#alias {sff} {#read force.tin}
 
 #session xkx mud.pkuxkx.net 8081
