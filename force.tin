@@ -4,10 +4,10 @@
     #math {neili_val} {$my[neili]};
     #math {max_neili_val} {$my[max_neili]};
     #math {delta_neili} {$max_neili_val * 2 - 50};
-    #if {$neili_val >= $delta_neili} {#show {内力充满了};#class full_force kill} {dazuo 20};
+    #if {$neili_val >= $delta_neili} {#show {#show <071>内力充满了<000>};#class full_force kill} {dazuo 20};
 }
 #alias eff {#class full_force kill}
 #CLASS {full_force} {close}
 
-dazuo 20
+#show 你运功完毕，深深吸了口气，站了起来。
 
