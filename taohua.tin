@@ -2,6 +2,7 @@
 #action {^你一觉醒来，精神抖擞地活动了几下手脚。$} {w;s;s;s;du $book_name for 1}
 #action {^你研读了一次有关奇门八卦的技巧，似乎有点心得。$} {#delay 1.5 {du $book_name for 1}}
 #action {^你现在过于疲倦，无法专心下来研读新知。$} {n;n;n;e;sleep}
+#action {^你刚刚睡过一觉, 多睡对身体有害无益} {#delay 10 {w;s;s;s;du $book_name for 1}}
 #action {^你找到了一本%*，欣喜若狂。$} {
 #if {%0 == "易经"} {#var book_name {yi jing}};
 }
