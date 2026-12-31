@@ -10,6 +10,8 @@
 #if {"$book_val"=="奇门遁甲"} {#var book_name {qimen dunjia};du $book_name for 1};
 #if {"$book_val"=="洛书"} {#var book_name {luo shu};du $book_name for 1};
 #if {"$book_val"=="易经"} {#var book_name {yi jing};du $book_name for 1};
+#if {"$book_val"=="河图"} {#var book_name {he tu};du $book_name for 1};
+#if {"$book_val"=="推背图"} {#var book_name {tuibei tu};du $book_name for 1};
 }
 #class {taohua} {close}
 
