@@ -15,7 +15,7 @@
 #action {^谷时坚说道：「茅房里可以找到(zhao)净桶，去睡房舀(yao)出来送回(dao)茅房。」$} {se;#delay 1 {yao}}
 #action {^你打开便桶，将其中的黄白之物舀进净桶。便桶已经被你清空了。$} {#delay 3 {nw;l ta;#delay 3 {w;dao}}}
 #action {^你完成了杂役任务『清便桶』。$} {#delay 3 {e;sgjob}}
-#action {^水桶里的水已经浇完了。$} {#if {{$curr_job}=="田"} {w;ti;#delay 8 {e;jiao}} {e;ti;#delay 8 {w;jiao}}}
+#action {^水桶里的水已经浇完了。$} {#if {{$curr_job}=="田"} {w;ti;#delay 8 {e;jiao}} {e;fill shuidai;ti;#delay 8 {w;jiao}}}
 #action {^谷时坚说道：「你去书房，看看书架上的书(look shelf)，按颜色把他们整理(zhengli)好。」$} {#system {fullme about:blank}}
 #alias sgjob {eat rou;drink;l ta;#delay 3 {ask gu about job}}
 #alias {zl} {zhengli %1 to %2}

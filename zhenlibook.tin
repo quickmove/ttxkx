@@ -1,0 +1,25 @@
+#var capture 0;
+
+#action {~^%+$} {
+    #if {$capture == 1} {
+        #var line1 {%0};
+        #var capture 2
+    } {
+        #if {$capture == 2} {
+            #var line2 {%0};
+            #var capture 0;
+            #show {LINE1=[$line1]};
+            #show {LINE2=[$line2]};
+            #unvar line1;
+            #unvar line2
+        }
+    }
+}
+
+#action {^__BOOKSTART__$} {
+    #var capture 1;
+    #unvar line1;
+    #unvar line2
+}
+
+#alias lsf {#show {__BOOKSTART__};l shelf}
