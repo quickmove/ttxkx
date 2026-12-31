@@ -17,7 +17,7 @@
 #action {^你完成了杂役任务『清便桶』。$} {#delay 3 {e;sgjob}}
 #action {^水桶里的水已经浇完了。$} {#if {{$curr_job}=="田"} {w;ti;#delay 8 {e;jiao}} {e;ti;#delay 8 {w;jiao}}}
 #action {^谷时坚说道：「你去书房，看看书架上的书(look shelf)，按颜色把他们整理(zhengli)好。」$} {#system {fullme about:blank}}
-#alias sgjob {l ta;#delay 3 {ask gu about job}}
+#alias sgjob {eat rou;drink;l ta;#delay 3 {ask gu about job}}
 #alias {zl} {zhengli %1 to %2}
 #class {wudu} {close}
 
