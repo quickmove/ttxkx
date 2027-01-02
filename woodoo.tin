@@ -5,18 +5,30 @@
 #ACTION {^你摘下了几把烂掉的菜叶，扔进大筐里。$} {#delay 4 zhao}
 #action {^筐里已经满了，装不下更多了。$} {#delay 3 {e;s;l ta;#delay 3 {e;wei}}}
 #action {^这些猪好像还没吃饱。$} {#delay 3 {wei}}
-#action {^你完成了杂役任务『喂猪』。$} {#delay 5 {w;sgjob}}
 #action {^你的筐里已经空了。$} {#delay 1 {w;l ta;#delay 3 {n;w;zhao}}}
-#action {^谷时坚说道：「你去井里提(ti)水，把田地浇(jiao)一下。」$} {#var curr_job 田;n;ti;#delay 8 {e;jiao}}
-#action {^谷时坚说道：「你去井里提(ti)水，把菜地浇(jiao)一下。」$} {#var curr_job 菜;n;ti;#delay 8 {w;jiao}}
+#action {^你打开便桶，将其中的黄白之物舀进净桶。便桶已经被你清空了。$} {#delay 3 {nw;l ta;#delay 3 {w;dao}}}
+#action {^水桶里的水已经浇完了。$} {#if {{$curr_job}=="田"} {w;ti;#delay 8 {e;jiao}} {e;fill shuidai;ti;#delay 8 {w;jiao}}}
+
+#action {^你完成了杂役任务『喂猪』。$} {#delay 5 {w;sgjob}}
 #action {^你把水浇向田垄，你完成了杂役任务『浇田』。$} {#delay 5 {w;s;sgjob}}
 #action {^你把水浇向菜地，你完成了杂役任务『浇菜地』。$} {#delay 5 {e;s;sgjob}}
-#action {^谷时坚说道：「你去菜地找点(zhao)烂菜叶，然后到猪圈喂(wei)猪。」$} {n;w;zhao}
-#action {^谷时坚说道：「茅房里可以找到(zhao)净桶，去睡房舀(yao)出来送回(dao)茅房。」$} {se;#delay 1 {yao}}
-#action {^你打开便桶，将其中的黄白之物舀进净桶。便桶已经被你清空了。$} {#delay 3 {nw;l ta;#delay 3 {w;dao}}}
 #action {^你完成了杂役任务『清便桶』。$} {#delay 3 {e;sgjob}}
-#action {^水桶里的水已经浇完了。$} {#if {{$curr_job}=="田"} {w;ti;#delay 8 {e;jiao}} {e;fill shuidai;ti;#delay 8 {w;jiao}}}
-#action {^谷时坚说道：「你去书房，看看书架上的书(look shelf)，按颜色把他们整理(zhengli)好。」$} {#system {fullme about:blank}}
+
+#action {^谷时坚说道：「你去井里提(ti)水，把田地浇(jiao)一下。」$} {#var tmp_job 田}
+#action {^谷时坚说道：「你去井里提(ti)水，把菜地浇(jiao)一下。」$} {#var tmp_job 菜}
+#action {^谷时坚说道：「你去菜地找点(zhao)烂菜叶，然后到猪圈喂(wei)猪。」$} {#var tmp_job 猪}
+#action {^谷时坚说道：「茅房里可以找到(zhao)净桶，去睡房舀(yao)出来送回(dao)茅房。」$} {#var tmp_job 茅}
+#action {^谷时坚说道：「你去书房，看看书架上的书(look shelf)，按颜色把他们整理(zhengli)好。」$} {#var tmp_job 书}
+
+#action {^谷时坚拍了拍你的头，说道：「好孩子，乖。」$} {
+#var curr_job $tmp_job;
+#if {{$tmp_job}=="田"} {n;ti;#delay 8 {e;jiao}};
+#elseif {{$tmp_job}=="菜"} {n;ti;#delay 8 {w;jiao}};
+#elseif {{$tmp_job}=="猪"} {n;w;zhao};
+#elseif {{$tmp_job}=="茅"} {se;#delay 1 {yao}};
+#else {#system {fullme about:blank}};
+}
+
 #alias sgjob {eat rou;drink;l ta;#delay 3 {ask gu about job}}
 #alias {zl} {zhengli %1 to %2}
 #class {wudu} {close}
