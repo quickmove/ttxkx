@@ -3,10 +3,10 @@
 #ACTION {^你把水浇向田垄，还有些地需要更多水浇灌。$} {#delay 4 {jiao}}
 #ACTION {^你把水浇向菜地，还有些地需要更多水浇灌。$} {#delay 4 {jiao}}
 #ACTION {^你摘下了几把烂掉的菜叶，扔进大筐里。$} {#delay 4 zhao}
-#action {^筐里已经满了，装不下更多了。$} {#delay 3 {e;s;l ta;#delay 3 {e;wei}}}
+#action {^筐里已经满了，装不下更多了。$} {#delay 3 {e;s;e;wei}}
 #action {^这些猪好像还没吃饱。$} {#delay 3 {wei}}
-#action {^你的筐里已经空了。$} {#delay 1 {w;l ta;#delay 3 {n;w;zhao}}}
-#action {^你打开便桶，将其中的黄白之物舀进净桶。便桶已经被你清空了。$} {#delay 3 {nw;l ta;#delay 3 {w;dao}}}
+#action {^你的筐里已经空了。$} {#delay 1 {w;n;w;zhao}}
+#action {^你打开便桶，将其中的黄白之物舀进净桶。便桶已经被你清空了。$} {#delay 3 {nw;w;dao}}
 #action {^水桶里的水已经浇完了。$} {#if {{$curr_job}=="田"} {w;ti;#delay 8 {e;jiao}} {e;fill shuidai;ti;#delay 8 {w;jiao}}}
 
 #action {^你完成了杂役任务『喂猪』。$} {#delay 5 {w;sgjob}}
@@ -29,7 +29,7 @@
 #else {#system {fullme about:blank}};
 }
 
-#alias sgjob {eat rou;drink;l ta;#delay 3 {ask gu about job}}
+#alias sgjob {eat rou;drink;ask gu about job}
 #alias {zl} {zhengli %1 to %2}
 #class {wudu} {close}
 
